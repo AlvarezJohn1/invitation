@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Have a Drink 🍻</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.60),
+            rgba(0,0,0,0.60)
+        ),
+        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1920');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.scene{
+    display:none;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+
+    padding:40px;
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.5);
+
+    min-width:350px;
+}
+
+.active{
+    display:block;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:15px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,.5),
+        0 0 20px rgba(255,255,255,.3);
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#yesBtn{
+    background:linear-gradient(45deg,#00c853,#69f0ae);
+    color:white;
+    box-shadow:0 0 20px rgba(0,200,83,.5);
+}
+
+#noBtn{
+    background:linear-gradient(45deg,#ff1744,#ff616f);
+    color:white;
+    position:absolute;
+}
+
+input{
+    padding:10px;
+    margin:10px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<!-- Scene 1 -->
+<div id="scene1" class="scene active">
+    <h1>Would you like to have a drink with me? 🍻</h1>
+    <br>
+    <button id="yesBtn" onclick="nextScene(2)">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<!-- Scene 2 -->
+<div id="scene2" class="scene">
+    <h1>What would you like to drink?</h1>
+    <br>
+
+    <button onclick="selectDrink('Beer 🍺')">Beer 🍺</button>
+    <button onclick="selectDrink('Wine 🍷')">Wine 🍷</button>
+    <button onclick="selectDrink('Whiskey 🥃')">Whiskey 🥃</button>
+</div>
+
+<!-- Scene 3 -->
+<div id="scene3" class="scene">
+    <h1>When are you free?</h1>
+    <br>
+
+    <input type="date" id="date"><br>
+    <input type="time" id="time"><br><br>
+
+    <button onclick="nextScene(4)">Continue</button>
+</div>
+
+<!-- Scene 4 -->
+<div id="scene4" class="scene">
+    <h1>Where should we go?</h1>
+    <br>
+
+    <button onclick="selectPlace('At My Place 🏠')">At My Place 🏠</button>
+    <button onclick="selectPlace('A Bar 🍻')">A Bar 🍻</button>
+    <button onclick="selectPlace('Outdoor Picnic 🌳')">Outdoor Picnic 🌳</button>
+</div>
+
+<!-- Scene 5 -->
+<div id="scene5" class="scene">
+    <h1>It's a Date! 🎉</h1>
+    <br>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+let selectedDrink = "";
+let selectedPlace = "";
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+    const maxX = window.innerWidth - 120;
+    const maxY = window.innerHeight - 70;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function nextScene(number){
+    document.querySelectorAll(".scene")
+        .forEach(scene => scene.classList.remove("active"));
+
+    document.getElementById("scene" + number)
+        .classList.add("active");
+}
+
+function selectDrink(drink){
+    selectedDrink = drink;
+    nextScene(3);
+}
+
+function selectPlace(place){
+    selectedPlace = place;
+
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    document.getElementById("result").innerHTML = `
+        <strong>Drink:</strong> ${selectedDrink}<br>
+        <strong>Date:</strong> ${date}<br>
+        <strong>Time:</strong> ${time}<br>
+        <strong>Location:</strong> ${selectedPlace}
+    `;
+
+    nextScene(5);
+}
+
+</script>
+
+</body>
+</html>
